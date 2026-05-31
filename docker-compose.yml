@@ -1,13 +1,11 @@
 version: '3.8'
 
 services:
-  minddesk-predict:
+  pa-microservice:
     build: .
-    container_name: minddesk_predict
+    container_name: people_analytics_api
     ports:
       - "8090:8000"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    volumes:
-      - ./app:/app
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      - TZ=America/Sao_Paulo  # Fundamental para os cálculos de data ficarem no fuso correto
+    restart: always
